@@ -39,9 +39,10 @@ rule map_reads:
     log:
         "logs/bwa_mem/{sample}-{unit}.log",
     params:
+        # check https://snakemake-wrappers.readthedocs.io/en/stable/wrappers/bio/bwa/mem.html
         index=lambda w, input: os.path.splitext(input.idx[0])[0],
         extra=get_read_group,
-        sort="samtools",
+        sorting="samtools",
         sort_order="coordinate",
     threads: 8
     wrapper:
