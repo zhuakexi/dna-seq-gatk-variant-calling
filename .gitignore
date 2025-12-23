@@ -8,3 +8,4 @@ logs/**
 resources/**
 results/**
 .snakemake/**
+workflow/scripts/__pycache__/**
