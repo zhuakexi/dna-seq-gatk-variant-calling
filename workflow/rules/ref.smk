@@ -54,7 +54,7 @@ rule get_known_variation:
         type="all",
     cache: True
     wrapper:
-        "v1.31.1/bio/reference/ensembl-variation"
+        "v7.5.0/bio/reference/ensembl-variation"
 
 
 rule remove_iupac_codes:
