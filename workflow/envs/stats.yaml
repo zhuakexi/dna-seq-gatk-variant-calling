@@ -2,7 +2,8 @@ channels:
   - bioconda
   - conda-forge
 dependencies:
-  - python =3.8
-  - matplotlib =2.2
-  - pandas 
-  - seaborn =0.8
+  - python=3.12
+  - numpy=1.26
+  - pandas=2.2
+  - matplotlib=3.8
+  - seaborn=0.13
