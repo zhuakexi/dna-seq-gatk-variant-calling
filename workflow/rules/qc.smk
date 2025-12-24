@@ -40,4 +40,4 @@ rule multiqc:
     log:
         "logs/multiqc.log",
     wrapper:
-        "v1.31.1/bio/multiqc"
+        "v8.1.1/bio/multiqc"
