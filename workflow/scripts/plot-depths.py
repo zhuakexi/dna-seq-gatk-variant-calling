@@ -1,13 +1,13 @@
 import sys
 sys.stderr = open(snakemake.log[0], "w")
-
-import matplotlib.pyplot as plt
+# use agg backend for matplotlib, not require X server
 import matplotlib
+matplotlib.use("agg")
+import matplotlib.pyplot as plt
 import pandas as pd
 import numpy as np
 import seaborn as sns
 
-matplotlib.use("agg")
 
 calls = pd.read_table(snakemake.input[0], header=[0, 1])
 samples = [name for name in calls.columns.levels[0] if name != "VARIANT"]
