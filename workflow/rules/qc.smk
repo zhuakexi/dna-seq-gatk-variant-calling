@@ -7,7 +7,7 @@ rule fastqc:
     log:
         "logs/fastqc/{sample}-{unit}.log",
     wrapper:
-        "v1.31.1/bio/fastqc"
+        "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/fastqc"
 
 
 rule samtools_stats:
@@ -18,7 +18,7 @@ rule samtools_stats:
     log:
         "logs/samtools-stats/{sample}-{unit}.log",
     wrapper:
-        "v1.31.1/bio/samtools/stats"
+        "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/samtools/stats"
 
 
 rule multiqc:
@@ -40,4 +40,4 @@ rule multiqc:
     log:
         "logs/multiqc.log",
     wrapper:
-        "v8.1.1/bio/multiqc"
+        "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v8.1.1/bio/multiqc"

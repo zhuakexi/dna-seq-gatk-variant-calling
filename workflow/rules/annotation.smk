@@ -23,4 +23,4 @@ rule annotate_variants:
         "logs/vep/annotate.log",
     threads: 4
     wrapper:
-        "v1.31.1/bio/vep/annotate"
+        "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/vep/annotate"

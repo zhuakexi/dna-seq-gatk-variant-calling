@@ -9,7 +9,7 @@ rule trim_reads_se:
     log:
         "logs/trimmomatic/{sample}-{unit}.log",
     wrapper:
-        "v1.31.1/bio/trimmomatic/se"
+        "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/trimmomatic/se"
 
 
 rule trim_reads_pe:
@@ -27,7 +27,7 @@ rule trim_reads_pe:
     log:
         "logs/trimmomatic/{sample}-{unit}.log",
     wrapper:
-        "v1.31.1/bio/trimmomatic/pe"
+        "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/trimmomatic/pe"
 
 
 rule map_reads:
@@ -46,7 +46,7 @@ rule map_reads:
         sort_order="coordinate",
     threads: 8
     wrapper:
-        "v1.31.1/bio/bwa/mem"
+        "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/bwa/mem"
 
 
 rule mark_duplicates:
@@ -60,7 +60,7 @@ rule mark_duplicates:
     params:
         extra=f'--VALIDATION_STRINGENCY LENIENT --ASSUME_SORT_ORDER coordinate {config["params"]["picard"]["MarkDuplicates"]}',
     wrapper:
-        "v1.31.1/bio/picard/markduplicates"
+        "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/picard/markduplicates"
 
 
 rule recalibrate_base_qualities:
@@ -80,7 +80,7 @@ rule recalibrate_base_qualities:
     resources:
         mem_mb=1024,
     wrapper:
-        "v1.31.1/bio/gatk/baserecalibrator"
+        "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/gatk/baserecalibrator"
 
 
 rule apply_base_quality_recalibration:
@@ -99,7 +99,7 @@ rule apply_base_quality_recalibration:
     resources:
         mem_mb=1024,
     wrapper:
-        "v1.31.1/bio/gatk/applybqsr"
+        "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/gatk/applybqsr"
 
 
 rule samtools_index:
@@ -110,4 +110,4 @@ rule samtools_index:
     log:
         "logs/samtools/index/{prefix}.log",
     wrapper:
-        "v1.31.1/bio/samtools/index"
+        "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/samtools/index"

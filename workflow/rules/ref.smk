@@ -10,7 +10,7 @@ rule get_genome:
         release=config["ref"]["release"],
     cache: True
     wrapper:
-        "v1.31.1/bio/reference/ensembl-sequence"
+        "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/reference/ensembl-sequence"
 
 
 checkpoint genome_faidx:
@@ -22,7 +22,7 @@ checkpoint genome_faidx:
         "logs/genome-faidx.log",
     cache: True
     wrapper:
-        "v1.31.1/bio/samtools/faidx"
+        "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/samtools/faidx"
 
 
 rule genome_dict:
@@ -54,7 +54,7 @@ rule get_known_variation:
         type="all",
     cache: True
     wrapper:
-        "v7.5.0/bio/reference/ensembl-variation"
+        "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v7.5.0/bio/reference/ensembl-variation"
 
 
 rule remove_iupac_codes:
@@ -82,7 +82,7 @@ rule tabix_known_variants:
         "-p vcf",
     cache: True
     wrapper:
-        "v1.31.1/bio/tabix/index"
+        "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/tabix/index"
 
 
 rule bwa_index:
@@ -96,7 +96,7 @@ rule bwa_index:
         mem_mb=369000,
     cache: True
     wrapper:
-        "v1.31.1/bio/bwa/index"
+        "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/bwa/index"
 
 
 rule get_vep_cache:
@@ -109,7 +109,7 @@ rule get_vep_cache:
     log:
         "logs/vep/cache.log",
     wrapper:
-        "v1.31.1/bio/vep/cache"
+        "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/vep/cache"
 
 
 rule get_vep_plugins:
@@ -120,4 +120,4 @@ rule get_vep_plugins:
     params:
         release=config["ref"]["release"],
     wrapper:
-        "v1.31.1/bio/vep/plugins"
+        "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/vep/plugins"
