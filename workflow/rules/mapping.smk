@@ -33,14 +33,20 @@ rule trim_reads_pe:
 rule map_reads:
     input:
         reads=get_trimmed_reads,
-        idx=rules.bwa_index.output,
+        idx=lambda w: [
+            f"{config.get('resources_dir', 'resources')}/genome.fasta.amb",
+            f"{config.get('resources_dir', 'resources')}/genome.fasta.ann",
+            f"{config.get('resources_dir', 'resources')}/genome.fasta.bwt",
+            f"{config.get('resources_dir', 'resources')}/genome.fasta.pac",
+            f"{config.get('resources_dir', 'resources')}/genome.fasta.sa"
+        ],
     output:
         temp("results/mapped/{sample}-{unit}.sorted.bam"),
     log:
         "logs/bwa_mem/{sample}-{unit}.log",
     params:
         # check https://snakemake-wrappers.readthedocs.io/en/stable/wrappers/bio/bwa/mem.html
-        index=lambda w, input: os.path.splitext(input.idx[0])[0],
+        index=lambda w: f"{config.get('resources_dir', 'resources')}/genome.fasta",
         extra=get_read_group,
         sorting="samtools",
         sort_order="coordinate",
@@ -67,10 +73,10 @@ rule recalibrate_base_qualities:
     input:
         bam=get_recal_input(),
         bai=get_recal_input(bai=True),
-        ref="resources/genome.fasta",
-        dict="resources/genome.dict",
-        known="resources/variation.noiupac.vcf.gz",
-        known_idx="resources/variation.noiupac.vcf.gz.tbi",
+        ref=lambda w: f"{config.get('resources_dir', 'resources')}/genome.fasta",
+        dict=lambda w: f"{config.get('resources_dir', 'resources')}/genome.dict",
+        known=lambda w: f"{config.get('resources_dir', 'resources')}/variation.noiupac.vcf.gz",
+        known_idx=lambda w: f"{config.get('resources_dir', 'resources')}/variation.noiupac.vcf.gz.tbi",
     output:
         recal_table="results/recal/{sample}-{unit}.grp",
     log:
@@ -87,8 +93,8 @@ rule apply_base_quality_recalibration:
     input:
         bam=get_recal_input(),
         bai=get_recal_input(bai=True),
-        ref="resources/genome.fasta",
-        dict="resources/genome.dict",
+        ref=lambda w: f"{config.get('resources_dir', 'resources')}/genome.fasta",
+        dict=lambda w: f"{config.get('resources_dir', 'resources')}/genome.dict",
         recal_table="results/recal/{sample}-{unit}.grp",
     output:
         bam=protected("results/recal/{sample}-{unit}.bam"),
