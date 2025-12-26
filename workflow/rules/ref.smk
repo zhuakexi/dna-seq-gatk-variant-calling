@@ -1,3 +1,4 @@
+localrules: get_genome, genome_faidx, genome_dict, get_known_variation, tabix_known_variants, get_vep_cache, get_vep_plugins
 rule get_genome:
     output:
         "resources/genome.fasta",
@@ -93,7 +94,7 @@ rule bwa_index:
     log:
         "logs/bwa_index.log",
     resources:
-        mem_mb=369000,
+        mem_per_cpu=10000,
     cache: True
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/bwa/index"
