@@ -1,8 +1,8 @@
 rule annotate_variants:
     input:
         calls="results/filtered/all.vcf.gz",
-        cache="resources/vep/cache",
-        plugins="resources/vep/plugins",
+        cache=lambda w: f"{config.get('resources_dir', 'resources')}/vep/cache",
+        plugins=lambda w: f"{config.get('resources_dir', 'resources')}/vep/plugins",
     output:
         calls=report(
             "results/annotated/all.vcf.gz",

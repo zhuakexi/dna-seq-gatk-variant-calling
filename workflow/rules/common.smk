@@ -41,7 +41,10 @@ wildcard_constraints:
 
 # contigs in reference genome
 def get_contigs():
-    with checkpoints.genome_faidx.get().output[0].open() as fai:
+    # Get the resource directory from config, defaulting to "resources" if not specified
+    resource_dir = config.get("resources_dir", "resources")
+    fai_file = f"{resource_dir}/genome.fasta.fai"
+    with open(fai_file) as fai:
         return pd.read_table(fai, header=None, usecols=[0], dtype=str).squeeze("columns")
 
 

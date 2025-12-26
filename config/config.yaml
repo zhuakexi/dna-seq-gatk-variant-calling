@@ -1,6 +1,9 @@
 samples: config/samples.tsv
 units: config/units.tsv
 
+# Path to the directory containing pre-prepared reference resources
+resources_dir: resources
+
 ref:
   # ensembl species name
   species: homo_sapiens
