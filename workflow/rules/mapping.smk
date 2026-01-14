@@ -97,7 +97,7 @@ rule apply_base_quality_recalibration:
         dict=lambda w: f"{config.get('resources_dir', 'resources')}/genome.dict",
         recal_table="results/recal/{sample}-{unit}.grp",
     output:
-        bam=protected("results/recal/{sample}-{unit}.bam"),
+        bam="results/recal/{sample}-{unit}.bam",
     log:
         "logs/gatk/apply-bqsr/{sample}-{unit}.log",
     params:
