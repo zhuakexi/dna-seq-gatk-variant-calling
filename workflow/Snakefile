@@ -3,6 +3,17 @@ include: "rules/common.smk"
 
 ##### Target rules #####
 
+rule prepare_ref:
+    input:
+        config.get("resources_dir", "resources") + "/genome.fasta",
+        config.get("resources_dir", "resources") + "/genome.fasta.fai",
+        config.get("resources_dir", "resources") + "/genome.dict",
+        config.get("resources_dir", "resources") + "/genome.fasta.bwt",
+        config.get("resources_dir", "resources") + "/variation.noiupac.vcf.gz",
+        config.get("resources_dir", "resources") + "/variation.noiupac.vcf.gz.tbi",
+        directory(config.get("resources_dir", "resources") + "/vep/cache"),
+        directory(config.get("resources_dir", "resources") + "/vep/plugins"),
+
 
 rule all:
     input:
