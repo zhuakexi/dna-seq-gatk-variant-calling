@@ -1,5 +1,8 @@
 include: "rules/common.smk"
 
+pe_units = units.loc[
+    units["fq2"].notna() & (units["fq2"] != ""), :
+]
 
 ##### Target rules #####
 
@@ -13,6 +16,46 @@ rule prepare_ref:
         config.get("resources_dir", "resources") + "/variation.noiupac.vcf.gz.tbi",
         directory(config.get("resources_dir", "resources") + "/vep/cache"),
         directory(config.get("resources_dir", "resources") + "/vep/plugins"),
+
+
+# Collect outputs of paired-end adapter trimming (Trimmomatic PE)
+rule stage1_trimm_pe:
+    input:
+        r1 = [
+            "results/trimmed/{sample}-{unit}.1.fastq.gz".format(
+                sample=sample,
+                unit=unit,
+            )
+            for sample, unit in pe_units.index.to_list()
+        ],
+        r2 = [
+            "results/trimmed/{sample}-{unit}.2.fastq.gz".format(
+                sample=sample,
+                unit=unit,
+            )
+            for sample, unit in pe_units.index.to_list()
+        ],
+        r1_unpaired = [
+            "results/trimmed/{sample}-{unit}.1.unpaired.fastq.gz".format(
+                sample=sample,
+                unit=unit,
+            )
+            for sample, unit in pe_units.index.to_list()
+        ],
+        r2_unpaired = [
+            "results/trimmed/{sample}-{unit}.2.unpaired.fastq.gz".format(
+                sample=sample,
+                unit=unit,
+            )
+            for sample, unit in pe_units.index.to_list()
+        ],
+        trimlog = [
+            "results/trimmed/{sample}-{unit}.trimlog.txt".format(
+                sample=sample,
+                unit=unit,
+            )
+            for sample, unit in pe_units.index.to_list()
+        ],
 
 
 rule all:
