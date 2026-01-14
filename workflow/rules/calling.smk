@@ -10,7 +10,7 @@ if "restrict-regions" in config["processing"]:
         shell:
             "bedextract {wildcards.contig} {input} > {output}"
 
-
+#"https://gitee.com/zhuakexi/snakemake-wrappers/raw/v7.6.0/bio/gatk/haplotypecaller"
 rule call_variants:
     input:
         bam=get_sample_bams,
@@ -24,13 +24,18 @@ rule call_variants:
             else []
         ),
     output:
-        gvcf=protected("results/called/{sample}.{contig}.g.vcf.gz"),
+        gvcf="results/called/{sample}.{contig}.g.vcf.gz"
     log:
         "logs/gatk/haplotypecaller/{sample}.{contig}.log",
     params:
-        extra=get_call_variants_params,
+        extra=get_call_variants_params
+    threads: 16
+    envmodules:
+        "OMP_NUM_THREADS={threads}",
+        "OMP_THREAD_LIMIT={threads}",
+        "OMP_DYNAMIC=FALSE"
     wrapper:
-        "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/gatk/haplotypecaller"
+        "file:///share/home/ychi/dev/dna-seq-gatk-variant-calling/wrappers/haplotypcaller"
 
 
 rule combine_calls:
