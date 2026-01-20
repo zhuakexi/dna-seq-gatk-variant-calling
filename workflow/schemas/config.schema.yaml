@@ -85,6 +85,14 @@ properties:
       - gatk
       - picard
 
+  resources:
+    type: object
+    properties:
+      mem_mb:
+        type: object
+        additionalProperties:
+          type: integer
+
 required:
   - samples
   - units
@@ -92,3 +100,4 @@ required:
   - filtering
   - processing
   - params
+  # resources is optional; rules fall back to defaults if not provided

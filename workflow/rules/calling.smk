@@ -7,6 +7,8 @@ if "restrict-regions" in config["processing"]:
             "results/called/{contig}.regions.bed",
         conda:
             "../envs/bedops.yaml"
+        resources:
+            mem_mb=lambda w: get_mem_mb("compose_regions", 1024)
         shell:
             "bedextract {wildcards.contig} {input} > {output}"
 
@@ -29,7 +31,9 @@ rule call_variants:
         "logs/gatk/haplotypecaller/{sample}.{contig}.log",
     params:
         extra=get_call_variants_params
-    threads: 16
+    resources:
+        mem_mb=lambda w: get_mem_mb("call_variants", 8192)
+    threads: 12
     envmodules:
         "OMP_NUM_THREADS={threads}",
         "OMP_THREAD_LIMIT={threads}",
@@ -48,6 +52,8 @@ rule combine_calls:
         gvcf="results/called/all.{contig}.g.vcf.gz",
     log:
         "logs/gatk/combinegvcfs.{contig}.log",
+    resources:
+        mem_mb=lambda w: get_mem_mb("combine_calls", 4096)
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/gatk/combinegvcfs"
 
@@ -62,6 +68,8 @@ rule genotype_variants:
         extra=config["params"]["gatk"]["GenotypeGVCFs"],
     log:
         "logs/gatk/genotypegvcfs.{contig}.log",
+    resources:
+        mem_mb=lambda w: get_mem_mb("genotype_variants", 4096)
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/gatk/genotypegvcfs"
 
@@ -75,5 +83,7 @@ rule merge_variants:
         vcf="results/genotyped/all.vcf.gz",
     log:
         "logs/picard/merge-genotyped.log",
+    resources:
+        mem_mb=lambda w: get_mem_mb("merge_variants", 2048)
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/picard/mergevcfs"

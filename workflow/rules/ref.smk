@@ -12,6 +12,8 @@ rule get_genome:
         datatype="dna",
         build=config["ref"]["build"],
         release=config["ref"]["release"]
+    resources:
+        mem_mb=lambda w: get_mem_mb("get_genome", 1024)
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/reference/ensembl-sequence"
 
@@ -23,6 +25,8 @@ checkpoint genome_faidx:
         config.get("resources_dir", "resources") + "/genome.fasta.fai",
     log:
         "logs/genome-faidx.log",
+    resources:
+        mem_mb=lambda w: get_mem_mb("genome_faidx", 1024)
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/samtools/faidx"
 
@@ -36,6 +40,8 @@ rule genome_dict:
         "logs/samtools/create_dict.log",
     conda:
         "../envs/samtools.yaml"
+    resources:
+        mem_mb=lambda w: get_mem_mb("genome_dict", 1024)
     shell:
         "samtools dict {input} > {output} 2> {log} "
 
@@ -53,6 +59,8 @@ rule get_known_variation:
         build=config["ref"]["build"],
         release=config["ref"]["release"],
         type="all"
+    resources:
+        mem_mb=lambda w: get_mem_mb("get_known_variation", 2048)
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v7.5.0/bio/reference/ensembl-variation"
 
@@ -66,6 +74,8 @@ rule remove_iupac_codes:
         "logs/fix-iupac-alleles.log",
     conda:
         "../envs/rbt.yaml"
+    resources:
+        mem_mb=lambda w: get_mem_mb("remove_iupac_codes", 2048)
     shell:
         "rbt vcf-fix-iupac-alleles < {input} | bcftools view -Oz > {output}"
 
@@ -79,6 +89,8 @@ rule tabix_known_variants:
         "logs/tabix/variation.log",
     params:
         "-p vcf",
+    resources:
+        mem_mb=lambda w: get_mem_mb("tabix_known_variants", 1024)
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/tabix/index"
 
@@ -91,7 +103,7 @@ rule bwa_index:
     log:
         "logs/bwa_index.log",
     resources:
-        mem_per_cpu=10000,
+        mem_mb=lambda w: get_mem_mb("bwa_index", 8192),
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/bwa/index"
 
@@ -105,6 +117,8 @@ rule get_vep_cache:
         release=config["ref"]["release"],
     log:
         "logs/vep/cache.log",
+    resources:
+        mem_mb=lambda w: get_mem_mb("get_vep_cache", 4096)
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/vep/cache"
 
@@ -116,5 +130,7 @@ rule get_vep_plugins:
         "logs/vep/plugins.log",
     params:
         release=config["ref"]["release"],
+    resources:
+        mem_mb=lambda w: get_mem_mb("get_vep_plugins", 1024)
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/vep/plugins"

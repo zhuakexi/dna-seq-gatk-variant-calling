@@ -8,6 +8,8 @@ rule trim_reads_se:
         extra="",
     log:
         "logs/trimmomatic/{sample}-{unit}.log",
+    resources:
+        mem_mb=lambda w: get_mem_mb("trim_reads_se", 1024),
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/trimmomatic/se"
 
@@ -26,6 +28,8 @@ rule trim_reads_pe:
         extra=lambda w, output: "-trimlog {}".format(output.trimlog),
     log:
         "logs/trimmomatic/{sample}-{unit}.log",
+    resources:
+        mem_mb=lambda w: get_mem_mb("trim_reads_pe", 1024),
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/trimmomatic/pe"
 
@@ -50,6 +54,8 @@ rule map_reads:
         extra=get_read_group,
         sorting="samtools",
         sort_order="coordinate",
+    resources:
+        mem_mb=lambda w: get_mem_mb("map_reads", 8192),
     threads: 8
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/bwa/mem"
@@ -65,6 +71,8 @@ rule mark_duplicates:
         "logs/picard/dedup/{sample}-{unit}.log",
     params:
         extra=f'--VALIDATION_STRINGENCY LENIENT --ASSUME_SORT_ORDER coordinate {config["params"]["picard"]["MarkDuplicates"]}',
+    resources:
+        mem_mb=lambda w: get_mem_mb("mark_duplicates", 8192),
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/picard/markduplicates"
 
@@ -84,7 +92,7 @@ rule recalibrate_base_qualities:
     params:
         extra=get_regions_param() + config["params"]["gatk"]["BaseRecalibrator"],
     resources:
-        mem_mb=1024,
+        mem_mb=lambda w: get_mem_mb("recalibrate_base_qualities", 4096),
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/gatk/baserecalibrator"
 
@@ -103,7 +111,7 @@ rule apply_base_quality_recalibration:
     params:
         extra=get_regions_param(),
     resources:
-        mem_mb=1024,
+        mem_mb=lambda w: get_mem_mb("apply_base_quality_recalibration", 4096),
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/gatk/applybqsr"
 
@@ -115,5 +123,7 @@ rule samtools_index:
         "{prefix}.bam.bai",
     log:
         "logs/samtools/index/{prefix}.log",
+    resources:
+        mem_mb=lambda w: get_mem_mb("samtools_index", 1024),
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/samtools/index"

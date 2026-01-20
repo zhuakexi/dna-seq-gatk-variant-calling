@@ -9,6 +9,8 @@ rule vcf_to_tsv:
         ),
     log:
         "logs/vcf-to-tsv.log",
+    resources:
+        mem_mb=lambda w: get_mem_mb("vcf_to_tsv", 2048)
     conda:
         "../envs/rbt.yaml"
     shell:
@@ -31,6 +33,8 @@ rule plot_stats:
         ),
     log:
         "logs/plot-stats.log",
+    resources:
+        mem_mb=lambda w: get_mem_mb("plot_stats", 1024)
     conda:
         "../envs/stats.yaml"
     script:

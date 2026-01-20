@@ -21,6 +21,8 @@ rule annotate_variants:
         extra=config["params"]["vep"]["extra"],
     log:
         "logs/vep/annotate.log",
+    resources:
+        mem_mb=lambda w: get_mem_mb("annotate_variants", 8192)
     threads: 4
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/vep/annotate"

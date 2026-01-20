@@ -6,6 +6,8 @@ rule fastqc:
         zip="results/qc/fastqc/{sample}-{unit}.zip",
     log:
         "logs/fastqc/{sample}-{unit}.log",
+    resources:
+        mem_mb=lambda w: get_mem_mb("fastqc", 1024)
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/fastqc"
 
@@ -17,6 +19,8 @@ rule samtools_stats:
         "results/qc/samtools-stats/{sample}-{unit}.txt",
     log:
         "logs/samtools-stats/{sample}-{unit}.log",
+    resources:
+        mem_mb=lambda w: get_mem_mb("samtools_stats", 1024)
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/samtools/stats"
 
@@ -39,5 +43,7 @@ rule multiqc:
         ),
     log:
         "logs/multiqc.log",
+    resources:
+        mem_mb=lambda w: get_mem_mb("multiqc", 2048)
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v8.1.1/bio/multiqc"

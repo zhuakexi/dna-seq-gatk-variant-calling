@@ -63,3 +63,51 @@ params:
       - LoFtool
     # extra command line arguments (e.g. --sift, see docs)
     extra: ""
+
+
+# Resource configuration (memory in MiB)
+# These values are used in rules via config["resources"]["mem_mb"]["<rule_name>"]
+resources:
+  mem_mb:
+    # Reference preparation
+    get_genome: 1024
+    genome_faidx: 1024
+    genome_dict: 1024
+    get_known_variation: 2048
+    remove_iupac_codes: 2048
+    tabix_known_variants: 1024
+    bwa_index: 8192
+    get_vep_cache: 4096
+    get_vep_plugins: 1024
+
+    # Preprocessing / mapping
+    trim_reads_se: 1024
+    trim_reads_pe: 1024
+    map_reads: 8192
+    mark_duplicates: 8192
+    recalibrate_base_qualities: 4096
+    apply_base_quality_recalibration: 4096
+    samtools_index: 1024
+
+    # Calling / genotyping
+    compose_regions: 1024
+    call_variants: 8192
+    combine_calls: 4096
+    genotype_variants: 4096
+    merge_variants: 2048
+
+    # Filtering
+    select_calls: 2048
+    hard_filter_calls: 2048
+    recalibrate_calls: 4096
+    merge_calls: 2048
+
+    # QC / reports
+    fastqc: 1024
+    samtools_stats: 1024
+    multiqc: 2048
+
+    # Annotation / downstream stats
+    annotate_variants: 8192
+    vcf_to_tsv: 2048
+    plot_stats: 1024

@@ -57,6 +57,22 @@ rule stage1_trimm_pe:
             for sample, unit in pe_units.index.to_list()
         ],
 
+rule stage2_dedup:
+    input:
+        bam = [
+            "results/dedup/{sample}-{unit}.bam".format(
+                sample=sample,
+                unit=unit,
+            )
+            for sample, unit in units.index.to_list()
+        ],
+        metrics = [
+            "results/qc/dedup/{sample}-{unit}.metrics.txt".format(
+                sample=sample,
+                unit=unit,
+            )
+            for sample, unit in units.index.to_list()
+        ],
 
 rule all:
     input:

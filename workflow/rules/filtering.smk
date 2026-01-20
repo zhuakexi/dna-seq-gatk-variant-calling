@@ -8,6 +8,8 @@ rule select_calls:
         extra=get_vartype_arg,
     log:
         "logs/gatk/selectvariants/{vartype}.log",
+    resources:
+        mem_mb=lambda w: get_mem_mb("select_calls", 2048)
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/gatk/selectvariants"
 
@@ -22,6 +24,8 @@ rule hard_filter_calls:
         filters=get_filter,
     log:
         "logs/gatk/variantfiltration/{vartype}.log",
+    resources:
+        mem_mb=lambda w: get_mem_mb("hard_filter_calls", 2048)
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/gatk/variantfiltration"
 
@@ -35,6 +39,8 @@ rule recalibrate_calls:
         extra=config["params"]["gatk"]["VariantRecalibrator"],
     log:
         "logs/gatk/variantrecalibrator/{vartype}.log",
+    resources:
+        mem_mb=lambda w: get_mem_mb("recalibrate_calls", 4096)
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/gatk/variantrecalibrator"
 
@@ -52,5 +58,7 @@ rule merge_calls:
         vcf="results/filtered/all.vcf.gz",
     log:
         "logs/picard/merge-filtered.log",
+    resources:
+        mem_mb=lambda w: get_mem_mb("merge_calls", 2048)
     wrapper:
         "https://gitee.com/zhuakexi/snakemake-wrappers/raw/v1.31.1/bio/picard/mergevcfs"

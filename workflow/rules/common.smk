@@ -138,3 +138,15 @@ def get_vartype_arg(wildcards):
 
 def get_filter(wildcards):
     return {"snv-hard-filter": config["filtering"]["hard"][wildcards.vartype]}
+
+
+def get_mem_mb(rule_name, default=1024):
+    """Return memory (MiB) for a given rule name from config.
+
+    Config location: config["resources"]["mem_mb"][rule_name]
+    """
+    return (
+        config.get("resources", {})
+        .get("mem_mb", {})
+        .get(rule_name, default)
+    )
